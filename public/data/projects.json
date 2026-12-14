@@ -13,7 +13,7 @@
     "projectType": "GU Medical",
     "team": "rj",
     "superintendent": "DM (Doug Manning)",
-    "status": "In Progress",
+    "status": "Complete",
     "estCompletion": "09/23/2026",
     "estCompletionDate": "2026-09-23",
     "sqFt": 17984,
@@ -34,7 +34,8 @@
       "./renders/25126/25126-4.jpg",
       "./renders/25126/25126-5.jpg",
       "./renders/25126/25126-6.jpg"
-    ]
+    ],
+    "progress": 100
   },
   {
     "id": "26104",
@@ -1122,7 +1123,7 @@
     "projectType": "TI Medical",
     "team": "rj",
     "superintendent": "DM (Doug Manning)",
-    "status": "In Progress",
+    "status": "Complete",
     "estCompletion": "11/03/2026",
     "estCompletionDate": "2026-11-03",
     "sqFt": 1866,
@@ -1138,7 +1139,8 @@
       "./renders/26109/26109-5.jpg"
     ],
     "siteId": "horizon-ridge",
-    "siteName": "Horizon Ridge"
+    "siteName": "Horizon Ridge",
+    "progress": 100
   },
   {
     "id": "25127",
@@ -1184,7 +1186,7 @@
     "projectType": "TI Office",
     "team": "rj",
     "superintendent": "MC",
-    "status": "In Progress",
+    "status": "Complete",
     "estCompletion": "10/30/2026",
     "estCompletionDate": "2026-10-30",
     "sqFt": 7334,
@@ -1202,7 +1204,8 @@
       "./renders/26111/26111-4.jpg",
       "./renders/26111/26111-5.jpg",
       "./renders/26111/26111-6.jpg"
-    ]
+    ],
+    "progress": 100
   },
   {
     "id": "25900",
