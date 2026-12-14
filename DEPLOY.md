@@ -235,6 +235,10 @@ while the wall kept showing the 1 Sep data. It was moved back on 2 Nov
 2026. If it ever has to move, reconnect the Vercel project to the new
 location in the same sitting and confirm a build appears.
 
+**Monthly check-in sheet.** `scripts/checkin-sheet.cjs` builds the Word
+sheet PMs fill in, from the live data, with each job's answer (or
+silence) from the previous month. Usage is at the top of the file.
+
 The `/tools/coords.html` page works on the deployed site too — open
 `https://<your-vercel-url>/tools/coords.html`, correct pins, download the
 patched `projects.json`, and upload it to GitHub the same way.
