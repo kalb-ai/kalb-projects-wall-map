@@ -18,6 +18,9 @@
  * "Last month" compares each job with its record at --since: changed
  * means the PM answered, identical means they did not, missing means
  * the job was added since.
+ *
+ * --team yes leaves out every "no reply" mark and the last-month column,
+ * for a sheet that goes to the whole team rather than to one person.
  */
 const fs = require('fs');
 const path = require('path');
@@ -41,6 +44,7 @@ for (const k of ['today', 'since', 'out']) {
 const TODAY = args.today;
 const CUTOFF = args.cutoff || '2026-09-01';
 const SOON_DAYS = 31;
+const TEAM = args.team === 'yes';
 
 const root = path.resolve(__dirname, '..');
 const dataPath = path.join(root, 'public/data/projects.json');
@@ -121,8 +125,10 @@ const headRow = (cols) => new TableRow({
 const COLS = [
   { h: 'Job #', w: 850 }, { h: 'Project / address', w: 2500 }, { h: 'City', w: 1300 },
   { h: 'Superintendent', w: 1500 }, { h: 'Map shows today', w: 1350 },
-  { h: 'Est. completion on file', w: 1150 }, { h: `${LAST_MONTH} check-in`, w: 1250 },
-  { h: 'Actual status', w: 1350 }, { h: 'Revised completion', w: 1250 }, { h: 'Notes', w: 1900 },
+  { h: 'Est. completion on file', w: 1150 },
+  ...(TEAM ? [] : [{ h: `${LAST_MONTH} check-in`, w: 1250 }]),
+  { h: 'Actual status', w: 1350 }, { h: 'Revised completion', w: 1250 },
+  { h: 'Notes', w: TEAM ? 3150 : 1900 },
 ];
 const W = COLS.reduce((s, c) => s + c.w, 0);
 
@@ -132,7 +138,7 @@ for (const r of rows) {
   if (r.pm !== group) {
     group = r.pm;
     const mine = rows.filter((x) => x.pm === group);
-    const silent = mine.every((x) => x.last === 'noreply');
+    const silent = !TEAM && mine.every((x) => x.last === 'noreply');
     body.push(new TableRow({
       cantSplit: true,
       children: [cell(P([
@@ -161,10 +167,8 @@ for (const r of rows) {
       cell(P(sup), COLS[3].w, { fill }),
       cell(P(shows), COLS[4].w, { fill }),
       cell(P(dateCell), COLS[5].w, { fill }),
-      cell(P(last), COLS[6].w, { fill }),
-      cell(P(run('')), COLS[7].w, { fill }),
-      cell(P(run('')), COLS[8].w, { fill }),
-      cell(P(run('')), COLS[9].w, { fill }),
+      ...(TEAM ? [] : [cell(P(last), COLS[6].w, { fill })]),
+      ...COLS.slice(TEAM ? 6 : 7).map((c) => cell(P(run('')), c.w, { fill })),
     ],
   }));
 }
@@ -207,7 +211,7 @@ const doc = new Document({
       bullet([run(`${count('soon')} are due within the next month (date in bold). Please confirm the date still holds.`, { size: 20 })]),
       bullet([run(`${count('future')} have a later completion date to confirm.`, { size: 20 })]),
       bullet([run(`${count('nodate')} have no completion date on file.`, { size: 20 })], 120),
-      ...(noReplyGroups.length ? [P([
+      ...(!TEAM && noReplyGroups.length ? [P([
         run(`No reply in ${LAST_MONTH}: `, { bold: true, color: RED, size: 20 }),
         run(noReplyGroups.join(', ') + '.', { size: 20 }),
       ], { spacing: { after: 160 } })] : []),
